@@ -12,10 +12,12 @@ publica el catálogo en **Firebase Realtime Database** y envía mensajes por **M
 ![Pruebas](https://img.shields.io/badge/pruebas-276%20en%20verde-brightgreen)
 
 <p align="center">
-  <img src="docs/img/11-nube-vacia.png" width="215" alt="Formulario de envío a Firebase"/>
-  <img src="docs/img/12-nube-datos-reales.png" width="215" alt="Productos leídos desde Firebase"/>
-  <img src="docs/img/13-nube-mqtt.png" width="215" alt="Mensajes enviados y recibidos por MQTT"/>
+  <img src="docs/img/11-nube-vacia.png" height="420" alt="Formulario de envío a Firebase"/>
+  <img src="docs/img/12-nube-datos-reales.png" height="420" alt="Productos leídos desde Firebase"/>
+  <img src="docs/img/13-nube-mqtt.png" height="420" alt="Mensajes enviados y recibidos por MQTT"/>
 </p>
+
+<p align="center"><em>Formulario de envío a Firebase · catálogo leído desde la base · mensajería por MQTT</em></p>
 
 Proyecto académico de **Programación Android (IEI-093)**. El caso que lo origina es el Mercadito
 P&P, un almacén real: varios empleados con responsabilidades distintas, mercadería que entra y sale
@@ -53,12 +55,6 @@ sin red.
 <p align="center">
   <img src="docs/img/14-mqtt-vivo-poco-f5.jpg" width="270" alt="Mensaje enviado y recibido por el bróker"/>
 </p>
-
-## Capturas
-
-| Formulario | Catálogo en la base | Mensajería MQTT |
-| --- | --- | --- |
-| ![Formulario](docs/img/11-nube-vacia.png) | ![Datos](docs/img/12-nube-datos-reales.png) | ![MQTT](docs/img/13-nube-mqtt.png) |
 
 ## Cómo funciona por dentro
 
