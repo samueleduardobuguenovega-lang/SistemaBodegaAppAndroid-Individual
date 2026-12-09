@@ -12,9 +12,9 @@ publica el catálogo en **Firebase Realtime Database** y envía mensajes por **M
 ![Pruebas](https://img.shields.io/badge/pruebas-276%20en%20verde-brightgreen)
 
 <p align="center">
-  <img src="docs/img/11-nube-vacia.png" height="420" alt="Formulario de envío a Firebase"/>
-  <img src="docs/img/12-nube-datos-reales.png" height="420" alt="Productos leídos desde Firebase"/>
-  <img src="docs/img/13-nube-mqtt.png" height="420" alt="Mensajes enviados y recibidos por MQTT"/>
+  <img src="docs/img/11-nube-vacia.png" height="520" alt="Formulario de envío a Firebase"/>
+  <img src="docs/img/12-nube-datos-reales.png" height="520" alt="Productos leídos desde Firebase"/>
+  <img src="docs/img/13-nube-mqtt.png" height="520" alt="Mensajes enviados y recibidos por MQTT"/>
 </p>
 
 <p align="center"><em>Formulario de envío a Firebase · catálogo leído desde la base · mensajería por MQTT</em></p>
