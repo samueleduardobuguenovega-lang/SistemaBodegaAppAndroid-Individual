@@ -14,7 +14,8 @@
 .cxx
 local.properties
 /app/build
-/dist
+# El APK de entrega sí se versiona para que se pueda descargar desde el repositorio.
+/dist/*.zip
 # Configuracion personal de Firebase: lleva la clave de la cuenta, no se sube.
 # El ZIP de entrega lo incluye desde el disco porque tools/empaquetar.sh no
 # mira esta lista.

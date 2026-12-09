@@ -21,6 +21,14 @@ Proyecto académico de **Programación Android (IEI-093)**. El caso que lo origi
 P&P, un almacén real: varios empleados con responsabilidades distintas, mercadería que entra y sale
 a diario y la necesidad de saber qué hay, cuánto vale y quién movió cada cosa.
 
+## ⬇️ Descargar la aplicación
+
+**APK instalable:** [`dist/SistemaBodegaAppAndroid-U3-v1.9.apk`](dist/SistemaBodegaAppAndroid-U3-v1.9.apk)
+· [última versión publicada](https://github.com/samueleduardobuguenovega-lang/SistemaBodegaAppAndroid-Individual/releases/latest)
+
+Se descarga, se abre en el teléfono y se acepta la instalación de origen desconocido cuando Android
+la pida. No hace falta compilar nada. Se instala sobre una versión anterior sin borrar el inventario.
+
 ## Qué hace
 
 - **Inventario local**: productos con SKU, código de barras, categoría, proveedor, precio, stock y foto; búsqueda y semáforo de stock bajo.
