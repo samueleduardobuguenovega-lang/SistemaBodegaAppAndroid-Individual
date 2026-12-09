@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/hojaEscaneado"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@color/surface">
+
+    <TextView
+        android:id="@+id/tvEscaneadoTitulo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/dialog_title_producto_escaneado"
+        android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
+        android:textStyle="bold"
+        android:textColor="@color/text_primary" />
+
+    <TextView
+        android:id="@+id/tvEscaneadoNombre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Nombre del Producto"
+        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+        android:textColor="@color/primary"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvEscaneadoSku"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="SKU: ABC-123 · Código: 789123456"
+        android:textSize="13sp"
+        android:textColor="@color/text_secondary" />
+
+    <TextView
+        android:id="@+id/tvEscaneadoCategoria"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Categoría: Abarrotes"
+        android:textSize="13sp"
+        android:textColor="@color/text_secondary" />
+
+    <TextView
+        android:id="@+id/tvEscaneadoStock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Stock Actual: 10 (Mínimo: 5)"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="@color/text_primary" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="vertical">
+
+        <!-- Una sola acción de registro. El tipo (entrada o salida) se elige
+             dentro del diálogo, en rgTipoMovimiento. Antes había dos botones
+             lado a lado que en pantalla angosta se cortaban a «Registrar» y
+             quedaban iguales. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEscaneadoRegistrar"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/btn_registrar_movimiento"
+            app:backgroundTint="@color/primary"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEscaneadoVerDetalle"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:text="@string/btn_ver_detalle"
+            app:strokeColor="@color/outline_control"/>
+
+        <!-- Salida explícita: cierra la hoja sin registrar nada y el
+             OnDismissListener reanuda el escaneo. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEscaneadoCerrar"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="4dp"
+            android:text="@string/btn_seguir_escaneando"
+            android:textColor="@color/text_secondary"/>
+    </LinearLayout>
+</LinearLayout>

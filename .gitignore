@@ -1,0 +1,21 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+/app/build
+/dist
+# Configuracion personal de Firebase: lleva la clave de la cuenta, no se sube.
+# El ZIP de entrega lo incluye desde el disco porque tools/empaquetar.sh no
+# mira esta lista.
+/app/google-services.json

@@ -1,0 +1,446 @@
+<resources>
+    <string name="app_name">Bodega Mercadito P&amp;P</string>
+    <string name="title_login">Iniciar Sesión</string>
+    <string name="subtitle_login">Ingrese sus credenciales para acceder</string>
+    <string name="hint_username">Nombre de usuario</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="btn_login">Iniciar Sesión</string>
+    <string name="login_verificando">Verificando…</string>
+    <string name="default_credentials_notice">Usuario inicial: admin · Contraseña: admin (cámbiela al entrar)</string>
+    <string name="error_empty_fields">Por favor, ingrese el usuario y la contraseña.</string>
+    <string name="error_inactive_user">Usuario deshabilitado. Contacte al administrador</string>
+    <string name="error_credenciales">Credenciales inválidas</string>
+    <!-- Pantalla de inicio de sesión: marca, guía del formulario y cuenta de
+         prueba. Los datos de la tarjeta salen del seed real (DatabaseHelper),
+         no de credenciales inventadas: hoy el seed crea una sola cuenta. -->
+    <string name="login_titulo">Bodega Mercadito P&amp;P</string>
+    <string name="login_subtitulo">Ingresa tu cuenta para organizar productos, entradas y salidas de la bodega</string>
+    <string name="login_ayuda_usuario">Pide tu usuario al administrador</string>
+    <string name="login_ayuda_password">Distingue mayúsculas y minúsculas</string>
+    <string name="login_ayuda_demo">Usuarios de prueba: admin / admin · Crea más cuentas en Usuarios y Roles</string>
+
+    <string name="error_username_duplicado">El nombre de usuario ya se encuentra registrado</string>
+    <string name="msg_usuario_registrado">Usuario registrado exitosamente</string>
+    <string name="msg_categoria_duplicada">Ya existe una categoría registrada con ese nombre</string>
+    <string name="msg_categoria_nombre_vacio">El nombre no puede estar vacío</string>
+    <string name="msg_categoria_registrada">Categoría registrada correctamente</string>
+    <string name="dialog_title_registrar_categoria">Registrar Categoría</string>
+    <string name="msg_rol_invalido">Seleccione un rol válido</string>
+    <string name="msg_error_registrar_usuario">Error al registrar el usuario</string>
+    <string name="msg_campos_obligatorios">Todos los campos son obligatorios</string>
+    <string name="msg_roles_requeridos">Debe registrar al menos un rol antes de crear usuarios</string>
+    <string name="msg_estado_usuario_actualizado">Estado del usuario actualizado</string>
+    <string name="msg_error_actualizar_estado">Error al actualizar estado</string>
+    <string name="msg_sesion_iniciada">Sesión iniciada correctamente</string>
+
+    <string name="title_main">Panel Principal</string>
+    <string name="welcome_user">¡Bienvenido!</string>
+    <string name="btn_logout">Cerrar Sesión</string>
+    <string name="logout_confirmation">¿Está seguro de que desea cerrar sesión?</string>
+    <string name="yes">Sí</string>
+    <string name="no">No</string>
+
+    <string name="title_admin_users_roles">Gestión de Usuarios y Roles</string>
+    <string name="tab_users">Usuarios</string>
+    <string name="tab_roles">Roles</string>
+    <string name="add_role">Agregar Rol</string>
+    <string name="add_user">Agregar Usuario</string>
+    <string name="hint_nombre_rol">Nombre del Rol</string>
+    <string name="hint_descripcion_rol">Descripción</string>
+    <string name="hint_nombre_completo">Nombre Completo</string>
+    <string name="hint_select_role">Seleccione un Rol</string>
+    <string name="switch_activo">Usuario Activo</string>
+    <string name="save">Guardar</string>
+    <string name="aceptar">Aceptar</string>
+    <string name="cancel">Cancelar</string>
+
+    <!-- CU-10: Consultar y seleccionar categorías -->
+    <string name="title_categorias">Categorías</string>
+    <string name="subtitle_categorias">Solo se muestran las categorías habilitadas</string>
+    <string name="empty_categorias">Todavía no hay categorías activas registradas</string>
+    <string name="add_categoria">Agregar categoría</string>
+    <string name="categoria_activa">Categoría activa</string>
+
+    <!-- Accesos desde el panel principal: una tarjeta por módulo. El título va
+         arriba y la descripción explica en una línea qué hace el acceso; los
+         ids de los cuatro accesos los declara el layout del panel. -->
+    <string name="btn_admin_users_roles">Usuarios y Roles</string>
+    <string name="btn_admin_categorias">Gestión de Categorías</string>
+    <string name="btn_admin_productos">Gestión de Productos</string>
+    <string name="btn_admin_proveedores">Gestión de Proveedores</string>
+    <string name="menu_desc_usuarios">Crea cuentas y define qué puede hacer cada persona</string>
+    <string name="menu_desc_categorias">Organiza los productos por tipo</string>
+    <string name="menu_desc_productos">Registra, busca y revisa tu inventario</string>
+    <string name="menu_desc_proveedores">Administra quién surte tu bodega</string>
+
+    <!-- CU-11: listado y búsqueda de productos -->
+    <string name="title_productos">Productos</string>
+    <string name="subtitle_productos">Busque por nombre o SKU para localizar un producto</string>
+    <string name="hint_search_productos">Buscar por nombre o SKU</string>
+    <string name="empty_productos">Todavía no hay productos registrados</string>
+    <string name="empty_deshabilitados">No hay productos deshabilitados</string>
+    <string name="label_total_deshabilitados">Productos deshabilitados: %1$d</string>
+    <string name="add_producto">Agregar producto</string>
+    <string name="label_sku">SKU: %1$s</string>
+    <string name="label_categoria">Categoría: %1$s</string>
+    <string name="label_proveedor">Proveedor: %1$s</string>
+    <string name="label_precio_venta">Precio de venta: %1$s</string>
+    <string name="label_stock">Stock: %1$d</string>
+    <string name="sin_categoria">Sin categoría</string>
+    <string name="sin_proveedor">Sin proveedor</string>
+    <string name="stock_bajo">Stock bajo</string>
+    <string name="stock_agotado">Sin stock</string>
+    <string name="label_stock_unidad">%1$d %2$s</string>
+    <string name="hero_titulo">Inventario al día</string>
+    <string name="hero_caption">Cada producto registrado queda disponible para entradas, salidas e informes</string>
+    <string name="label_total_productos">Productos en catálogo: %1$d</string>
+
+    <string name="section_identificacion">Identificación del producto</string>
+    <string name="section_precios_stock">Precios y stock</string>
+    <string name="section_clasificacion">Clasificación</string>
+
+    <!-- Formulario de producto -->
+    <string name="title_producto_nuevo">Nuevo Producto</string>
+    <string name="title_producto_editar">Editar Producto</string>
+    <string name="hint_sku">SKU</string>
+    <string name="hint_codigo_barras">Código de barras (opcional)</string>
+    <string name="desc_escanear_codigo">Escanear el código con la cámara</string>
+    <string name="filter_tipo_todos">Todas las entradas y salidas</string>
+    <string name="filter_tipo_entrada">Solo entradas</string>
+    <string name="filter_tipo_salida">Solo salidas</string>
+    <string name="hint_nombre_producto">Nombre del producto</string>
+    <string name="hint_descripcion_producto">Descripción</string>
+    <string name="hint_precio_costo">Precio de costo</string>
+    <string name="hint_precio_venta">Precio de venta</string>
+    <string name="hint_stock_minimo">Stock mínimo</string>
+    <string name="hint_stock_inicial">Stock inicial</string>
+    <string name="hint_categoria">Categoría</string>
+    <string name="hint_proveedor">Proveedor</string>
+    <string name="hint_unidad_medida">Unidad de medida</string>
+    <string name="msg_codigo_barras_duplicado">El código de barras ya está asociado a otro producto</string>
+
+    <string-array name="unidades_medida">
+        <item>unidad</item>
+        <item>kilogramo</item>
+        <item>gramo</item>
+        <item>litro</item>
+        <item>mililitro</item>
+        <item>metro</item>
+        <item>caja</item>
+        <item>paquete</item>
+    </string-array>
+    <string name="section_movimientos">Movimientos de stock</string>
+    <string name="btn_registrar_movimiento">Registrar movimiento</string>
+
+    <!-- Centro de control: terceras pestañas de informes -->
+    <string name="tab_panel_graficos">Gráficos</string>
+    <string name="panel_grafico_vacio">Sin movimientos en este período</string>
+    <string name="panel_titulo_mas_vendidos">Lo que más se vende</string>
+    <string name="panel_titulo_sin_ventas">Lo que no se vende</string>
+    <string name="panel_titulo_categorias">Ventas por categoría</string>
+    <string name="panel_kpi_vendido">Vendido en el período</string>
+    <string name="panel_kpi_unidades">Unidades vendidas</string>
+    <string name="panel_kpi_stock_bajo">Productos bajo el mínimo</string>
+    <string name="panel_kpi_inventario">Valor del inventario</string>
+    <string name="panel_contador_productos">%1$d de %2$d</string>
+    <string name="periodo_hoy">Hoy</string>
+    <string name="periodo_semana">Semana</string>
+    <string name="periodo_mes">Mes</string>
+    <string name="periodo_semestre">Semestre</string>
+    <string name="periodo_anio">Año</string>
+
+    <!-- Foto del producto (v10) -->
+    <string name="foto_producto_titulo">Foto del producto</string>
+    <string name="foto_producto_ayuda">Con una foto lo reconoces de un vistazo en el catálogo.</string>
+    <string name="foto_producto_sin_foto">Sin foto todavía: tómala y el producto se reconoce de un vistazo.</string>
+    <string name="foto_producto_lista">Foto lista: se verá en el catálogo cuando guardes.</string>
+    <string name="btn_tomar_foto">Tomar foto</string>
+    <string name="btn_cambiar_foto">Cambiar foto</string>
+    <string name="btn_quitar_foto">Quitar</string>
+    <string name="foto_producto">Foto del producto</string>
+    <string name="foto_sin_imagen">Sin foto</string>
+    <string name="msg_permiso_camara_foto">Sin permiso de cámara no se puede tomar la foto. Puedes darlo desde Ajustes.</string>
+    <string name="msg_foto_guardada">Foto guardada</string>
+    <string name="msg_camara_no_disponible">No se encontró una cámara disponible en este equipo.</string>
+    <string name="btn_guardar_producto">Guardar producto</string>
+    <string name="sin_movimientos">Todavía no hay movimientos registrados</string>
+    <string name="linea_movimiento">%1$s · %2$s · %3$d · %4$s</string>
+    <!-- Historial de movimientos: la ENTRADA con proveedor muestra la razón social
+         (el 5° argumento ya viene etiquetado con label_proveedor). -->
+    <string name="linea_movimiento_proveedor">%1$s · %2$s · %3$d · %4$s · %5$s</string>
+
+    <!-- Diálogo de movimiento de stock -->
+    <string name="dialog_movimiento_titulo">Movimiento de stock</string>
+    <string name="hint_tipo_movimiento">Tipo de movimiento</string>
+    <string name="tipo_entrada">Entrada</string>
+    <string name="tipo_salida">Salida</string>
+    <string name="hint_cantidad_movimiento">Cantidad</string>
+    <!-- v8 (CU-04 / CU-05): el documento respalda el movimiento y el motivo
+         explica por qué se movió el stock. -->
+    <string name="hint_documento_movimiento">N° documento / guía (opcional)</string>
+    <string name="hint_motivo_movimiento">Motivo / destinatario / observación</string>
+    <string name="btn_confirmar_movimiento">Registrar</string>
+
+    <!-- Mensajes de producto -->
+    <string name="msg_producto_guardado">Producto guardado correctamente</string>
+    <string name="msg_sku_duplicado">El SKU ya existe</string>
+    <!-- El SKU se genera solo cuando el usuario deja el campo vacío. -->
+    <string name="msg_sku_generado">SKU generado automáticamente: %1$s</string>
+    <string name="msg_valores_invalidos">Los precios y el stock no pueden ser negativos</string>
+    <string name="msg_categoria_requerida">Registre una categoría antes de crear productos</string>
+    <string name="msg_producto_no_encontrado">El producto ya no está disponible</string>
+    <string name="msg_producto_error">No se pudo guardar el producto</string>
+    <string name="msg_cantidad_invalida">Ingrese una cantidad mayor que cero</string>
+    <string name="msg_movimiento_ok">Movimiento de stock registrado</string>
+    <string name="msg_movimiento_error">No se pudo registrar el movimiento: revise la cantidad</string>
+    <string name="msg_movimiento_escaneado_ok">%1$s actualizado. Escanee el siguiente producto</string>
+    <string name="msg_stock_insuficiente">Stock insuficiente. Disponible: %1$d</string>
+    <string name="msg_motivo_requerido">Indique el motivo de la salida</string>
+    <!-- El movimiento queda auditado con el usuario de la sesión; si la sesión
+         no tiene usuario (por ejemplo, una sesión vieja sin username) se usa
+         esta etiqueta en vez de dejar el campo vacío. -->
+    <string name="usuario_sin_sesion">Operador</string>
+
+    <!-- Listado: acciones sobre un producto y filtro de deshabilitados -->
+    <string name="titulo_opciones_producto">Opciones: %1$s</string>
+    <string name="opcion_registrar_movimiento">Registrar entrada o salida</string>
+    <string name="opcion_editar_producto">Editar producto</string>
+    <string name="label_ver_deshabilitados">Ver deshabilitados</string>
+    <string name="msg_mostrando_deshabilitados">Mostrando productos deshabilitados</string>
+    <string name="msg_mostrando_activos">Mostrando productos activos</string>
+
+    <!-- CU-12: proveedores -->
+    <string name="title_proveedores">Proveedores</string>
+    <string name="subtitle_proveedores">Proveedores habilitados para compras y recepciones</string>
+    <string name="empty_proveedores">Todavía no hay proveedores registrados</string>
+    <string name="add_proveedor">Agregar proveedor</string>
+    <string name="hint_razon_social">Razón social</string>
+    <string name="hint_rut">RUT</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_telefono">Teléfono</string>
+    <string name="hint_direccion">Dirección</string>
+    <string name="title_proveedor_nuevo">Nuevo Proveedor</string>
+    <string name="title_proveedor_editar">Editar Proveedor</string>
+    <string name="btn_guardar_proveedor">Guardar proveedor</string>
+    <string name="btn_deshabilitar">Deshabilitar</string>
+    <string name="confirmar_deshabilitar">El proveedor dejará de aparecer en los listados. ¿Desea continuar?</string>
+    <string name="msg_proveedor_guardado">Proveedor guardado correctamente</string>
+    <string name="msg_rut_duplicado">El RUT ya existe</string>
+    <string name="msg_razon_rut_requeridos">La razón social y el RUT no pueden estar vacíos</string>
+    <!-- CU-12: el contrato exige razón social Y número de contacto. -->
+    <string name="msg_telefono_requerido">Falta el número de contacto: el teléfono del proveedor es obligatorio</string>
+    <string name="msg_proveedor_deshabilitado">Proveedor deshabilitado</string>
+    <string name="msg_proveedor_error">No se pudo guardar el proveedor</string>
+
+    <!-- RF-08: baja lógica de productos. El id se declara aquí porque el botón
+         se construye en código: el layout del formulario no debe modificarse
+         para sumar la acción. -->
+    <item name="btnDeshabilitarProducto" type="id" />
+    <string name="btn_deshabilitar_producto">Deshabilitar producto</string>
+    <string name="title_deshabilitar_producto">Deshabilitar producto</string>
+    <string name="confirmar_deshabilitar_producto">El producto dejará de aparecer en los listados y no aceptará nuevas operaciones. Su historial de movimientos se conserva. ¿Desea continuar?</string>
+    <string name="msg_producto_deshabilitado">Producto deshabilitado</string>
+
+    <!-- Asociación de proveedor a los movimientos de entrada -->
+    <string name="hint_proveedor_movimiento">Proveedor de la entrada</string>
+
+    <!-- Guard de la administración: el rol se reconsulta en la base, la
+         preferencia de sesión es solo copia y no autoriza. -->
+    <string name="msg_acceso_admin_denegado">Su usuario no tiene permiso de Administrador para usar la administración de usuarios y roles</string>
+    <!-- Guard de los módulos: el rol solo abre lo que tiene habilitado. -->
+    <string name="msg_acceso_modulo_denegado">Su rol no tiene habilitado este módulo</string>
+
+    <!-- CU-06 / RF-19 / RF-22 / RF-21: Informes de Stock e Historial -->
+    <string name="title_informes">Informes y Reportes</string>
+    <string name="subtitle_informes">Estado actualizado de inventario y movimientos</string>
+    <string name="btn_admin_informes">Informes de Stock</string>
+    <string name="menu_desc_informes">Consulta existencias, productos críticos e historial</string>
+    <string name="tab_informe_stock">Informe de Stock</string>
+    <string name="tab_historial_movimientos">Historial de Movimientos</string>
+    <string name="filter_categoria_todas">Todas las categorías</string>
+    <string name="filter_estado_todos">Todos los estados</string>
+    <string name="filter_estado_ok">Disponible (OK)</string>
+    <string name="filter_estado_bajo">Stock Bajo / Crítico</string>
+    <string name="filter_estado_sin_stock">Sin Stock</string>
+    <string name="stat_total_productos">Productos</string>
+    <string name="stat_stock_total">Stock Total</string>
+    <string name="stat_stock_bajo">Stock Bajo</string>
+    <string name="stat_sin_stock">Sin Stock</string>
+    <string name="btn_exportar_informe">Exportar Informe</string>
+    <string name="empty_informes">No existen productos para los filtros seleccionados</string>
+    <string name="empty_historial_general">No se encontraron movimientos registrados</string>
+    <string name="reporte_exportado_titulo">Informe Generado</string>
+    <string name="reporte_exportado_mensaje">El informe de stock ha sido generado correctamente.</string>
+
+    <!-- CU-07 / RF-20: Búsqueda por Código de Barras -->
+    <string name="hint_codigo_manual">Código manual</string>
+    <string name="title_escaneo_codigo">Escáner Código de Barras</string>
+    <string name="hint_escaneo_instruccion">Enfoque el código de barras con la cámara</string>
+    <string name="btn_buscar_codigo">Escanear código</string>
+    <string name="msg_permiso_camara_denegado">Permiso de cámara denegado. Se habilita la búsqueda manual.</string>
+    <string name="msg_codigo_no_encontrado">Producto no encontrado para el código de barras escaneado</string>
+    <string name="msg_producto_inactivo_escaneado">El producto escaneado está deshabilitado</string>
+    <string name="dialog_title_producto_escaneado">Producto Encontrado</string>
+    <string name="btn_registrar_entrada">Registrar Entrada</string>
+    <string name="btn_registrar_salida">Registrar Salida</string>
+    <string name="btn_ver_detalle">Ver Detalle</string>
+
+    <!-- CU-08 / RF-24: Ubicación de la Empresa -->
+    <string name="title_ubicacion_empresa">Ubicación de la Empresa</string>
+    <string name="subtitle_ubicacion_empresa">Localización de Bodega Central</string>
+    <string name="btn_ubicacion_empresa">Ubicación de la Empresa</string>
+    <string name="menu_desc_ubicacion">Ver ubicación fija y ruta en Google Maps</string>
+    <string name="empresa_nombre">Bodega Central Express</string>
+    <string name="empresa_direccion">Av. Providencia 1234, Santiago, Chile</string>
+    <string name="empresa_contacto">Teléfono: +56 2 2999 8888 · Email: contacto@bodegaexpress.cl</string>
+    <string name="empresa_horario">Horario: Lunes a Viernes de 08:30 a 18:30 hrs.</string>
+    <string name="empresa_direccion_corta">Bodega Central Express · Benjamín Vicuña Mackenna 697, Ovalle</string>
+    <string name="desc_mapa_empresa">Mapa con la ubicación del local</string>
+    <string name="btn_abrir_google_maps">Abrir en Google Maps</string>
+    <string name="btn_como_llegar">Cómo llegar</string>
+    <string name="msg_permiso_ubicacion_denegado">Permiso de ubicación no otorgado. Se mantiene visible la ubicación fija de la empresa.</string>
+    <string name="msg_maps_no_disponible">No se pudo abrir la aplicación de mapas</string>
+    <string name="dialog_title_editar_categoria">Editar categoría</string>
+    <string name="msg_categoria_actualizada">Categoría actualizada</string>
+    <string name="categoria_desactivar">Desactivar</string>
+    <string name="dialog_title_desactivar_categoria">Desactivar categoría</string>
+    <string name="msg_desactivar_categoria">¿Desactivar «%1$s»? Dejará de aparecer al crear productos, pero los que ya la usan no cambian.</string>
+    <string name="msg_categoria_desactivada">Categoría desactivada</string>
+    <string name="msg_no_puedes_cambiarte_el_rol">No puedes cambiarte el rol a ti mismo: el sistema quedaría sin administrador.</string>
+    <string name="msg_no_puedes_eliminarte">No puedes eliminar tu propia cuenta.</string>
+    <string name="msg_ultimo_admin_protegido">Es el único administrador activo. Asigna el rol a otra persona antes de cambiarlo o eliminarlo.</string>
+    <string name="msg_no_puedes_quitarte_usuarios">No puedes quitarle el permiso de usuarios a tu propio rol sin otro administrador activo.</string>
+    <string name="msg_no_puedes_borrar_tu_rol">No puedes eliminar el rol con el que estás trabajando.</string>
+    <string name="aviso_cuenta_propia">Tu propia cuenta: no puedes cambiar tu rol ni desactivarla.</string>
+    <!-- UI v8: inicio de estado y pantalla «Más» -->
+    <string name="title_inicio">Bodega Mercadito P&amp;P</string>
+    <string name="desc_logo_mercadito">Logo de Mercadito P&amp;P</string>
+    <string name="inicio_reponer_titulo">Reponer hoy · %1$d</string>
+    <string name="inicio_reponer_titulo_base">Reponer hoy</string>
+    <string name="inicio_quedan_unidades">Quedan %1$d unidades</string>
+    <string name="inicio_queda_una">Queda 1 unidad</string>
+    <string name="inicio_reponer_pastilla">Reponer</string>
+    <string name="inicio_reponer_vacio">Todo el stock está sobre el mínimo.</string>
+    <string name="inicio_movimientos_titulo">Movimientos de hoy</string>
+    <string name="inicio_movimientos_vacio">Todavía no hay movimientos hoy.</string>
+    <string name="inicio_entrada_titulo">Entrada de %1$s</string>
+    <string name="inicio_salida_titulo">Salida de %1$s</string>
+    <string name="inicio_mov_subtitulo">%1$s · %2$s</string>
+    <string name="inicio_mov_sin_documento">Sin documento</string>
+    <string name="inicio_mov_producto_desconocido">producto sin nombre</string>
+    <string name="inicio_cantidad_entrada">+%1$d</string>
+    <string name="inicio_cantidad_salida">−%1$d</string>
+    <string name="signo_mas">+</string>
+    <string name="signo_menos">−</string>
+    <string name="inicio_resumen_con_stock">Con stock</string>
+    <string name="inicio_resumen_critico">Stock crítico</string>
+    <string name="inicio_resumen_total">Productos</string>
+    <plurals name="inicio_aviso_sin_costo">
+        <item quantity="one">%1$d producto no tiene costo de compra cargado: los informes de valor salen incompletos.</item>
+        <item quantity="other">%1$d productos no tienen costo de compra cargado: los informes de valor salen incompletos.</item>
+    </plurals>
+    <string name="inicio_aviso_sin_costo_base">Hay productos sin costo de compra cargado.</string>
+    <!-- Glifos de la barra inferior: el diseño los usa como icono, no como texto. -->
+    <string name="icono_movimientos">⇅</string>
+    <string name="icono_informes">▦</string>
+    <string name="icono_mas">⋯</string>
+    <string name="icono_ajustes">⚙</string>
+    <string name="icono_siguiente">›</string>
+    <string name="icono_cerrar_sesion">→</string>
+    <string name="cero">0</string>
+    <string name="nav_productos">Productos</string>
+    <string name="nav_movimientos">Movimientos</string>
+    <string name="nav_escanear">Escanear</string>
+    <string name="nav_informes">Informes</string>
+    <string name="nav_mas">Más</string>
+
+    <!-- Pantalla «Más» -->
+    <string name="title_mas">Más</string>
+    <string name="mas_proveedores">Proveedores</string>
+    <string name="mas_categorias">Categorías</string>
+    <string name="mas_ubicacion">Ubicación de la empresa</string>
+    <string name="mas_usuarios">Usuarios y roles</string>
+    <string name="mas_ajustes">Ajustes</string>
+    <string name="mas_ajustes_pronto">Próximamente</string>
+    <string name="mas_cerrar_sesion">Cerrar sesión</string>
+
+    <!-- Escáner: salida al alcance del pulgar. -->
+    <string name="desc_volver_escaner">Volver</string>
+    <string name="msg_consulta_producto_error">No se pudo consultar el producto. Intente de nuevo.</string>
+
+    <!-- Barra inferior: Inicio encabeza los cinco destinos y un destino sin
+         permiso se deshabilita en su hueco (sigue visible) en vez de
+         desaparecer y reordenar la barra. -->
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_sin_permiso">sin permiso para tu rol</string>
+
+    <!-- Acciones del inicio: filas tocables y atajos del diálogo de movimiento. -->
+    <string name="desc_abrir_fila">Abrir el detalle de esta fila</string>
+    <string name="desc_restar_cantidad">Quitar una unidad</string>
+    <string name="desc_sumar_cantidad">Agregar una unidad</string>
+    <string name="cantidad_uno">1</string>
+    <string name="cantidad_cinco">5</string>
+    <string name="cantidad_diez">10</string>
+    <string name="cantidad_cincuenta">50</string>
+    <string name="label_motivo_movimiento">Motivo</string>
+    <string name="motivo_venta">Venta</string>
+    <string name="motivo_merma">Merma</string>
+    <string name="motivo_devolucion">Devolución</string>
+    <string name="motivo_otro">Otro</string>
+    <string name="hint_motivo_otro">Describe el motivo</string>
+
+    <!-- Alta de producto: el SKU se genera solo salvo que se pida escribirlo. -->
+    <string name="sku_automatico">SKU automático</string>
+
+    <!-- Escáner: aviso cuando el campo manual quedó vacío o no es un código. -->
+    <string name="msg_codigo_invalido">Ingrese o enfoque un código de barras válido</string>
+
+    <!-- Salida al pulgar de las pantallas de segundo nivel. -->
+    <string name="volver">Volver</string>
+
+    <!-- Hoja del producto escaneado: cierra sin registrar y vuelve a la cámara. -->
+    <string name="btn_seguir_escaneando">Seguir escaneando</string>
+
+    <!-- Exportación del informe de stock a PDF: avisos y ubicación real del
+         archivo, que depende de dónde aceptó la escritura el sistema. -->
+    <string name="informe_pdf_generando">Generando informe PDF...</string>
+    <string name="informe_pdf_sin_productos">No hay productos para exportar en el informe PDF</string>
+    <string name="informe_pdf_no_se_pudo_guardar">No se pudo guardar el informe PDF en el dispositivo</string>
+    <string name="informe_pdf_ubicacion_descargas">Descargas</string>
+    <string name="informe_pdf_ubicacion_app">Archivos de la app</string>
+
+    <!-- Pantalla «Nube»: evaluación final Unidad III (Firebase + MQTT). -->
+    <string name="mas_nube">Nube: Firebase y MQTT</string>
+    <string name="mas_nube_mqtt">Mensajes al bróker MQTT</string>
+    <string name="title_nube">Nube (Firebase y MQTT)</string>
+    <string name="nube_firebase_titulo">Catálogo en Firebase</string>
+    <string name="nube_firebase_sin_leer">Sin leer todavía</string>
+    <string name="nube_hint_nombre">Nombre del producto</string>
+    <string name="nube_hint_categoria">Categoría</string>
+    <string name="nube_hint_precio">Precio (ej: 1990)</string>
+    <string name="nube_hint_stock">Stock</string>
+    <string name="nube_btn_guardar">Enviar a Firebase</string>
+    <string name="nube_btn_lista">Ver lista almacenada</string>
+    <string name="nube_catalogo_vacio">Sin datos todavía: presiona «Ver lista almacenada»</string>
+    <string name="nube_pestana_firebase">Firebase</string>
+    <string name="nube_pestana_mqtt">Mensajes MQTT</string>
+    <string name="nube_mqtt_titulo">Conexión al bróker</string>
+    <string name="nube_mqtt_sin_conectar">Sin conectar al bróker</string>
+    <string name="nube_hint_mensaje">Mensaje para el bróker</string>
+    <string name="nube_btn_conectar">Conectar</string>
+    <string name="nube_btn_enviar">Enviar</string>
+    <string name="nube_mensajes_vacio">Sin mensajes en esta sesión</string>
+    <string name="nube_mqtt_enviado">ENVIADO</string>
+    <string name="nube_mqtt_recibido">RECIBIDO DEL BRÓKER</string>
+    <string name="nube_btn_inventario">Traer del inventario</string>
+    <string name="nube_btn_limpiar">Limpiar historial</string>
+    <string name="nube_btn_enviando">Enviando…</string>
+
+    <plurals name="nube_contador_mensajes">
+        <item quantity="one">1 mensaje en esta sesión</item>
+        <item quantity="other">%1$d mensajes en esta sesión</item>
+    </plurals>
+    <string name="nube_inventario_titulo">Producto del inventario</string>
+    <string name="nube_inventario_vacio">El inventario está vacío: primero carga un producto</string>
+    <string name="nube_inventario_aplicado">Datos tomados del inventario</string>
+</resources>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Bodega Mercadito P&amp;P — Tablero de la nube</title>
+<style>
+  :root { --fondo:#0d1117; --panel:#161b22; --borde:#30363d; --texto:#e6edf3; --apagado:#8b949e; --ok:#3fb950; --alerta:#f85149; --acento:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fondo); color:var(--texto); font-family:"Segoe UI",system-ui,sans-serif; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 28px; border-bottom:1px solid var(--borde); }
+  h1 { font-size:22px; margin:0; font-weight:600; letter-spacing:.2px; }
+  h1 span { color:var(--apagado); font-weight:400; font-size:15px; display:block; margin-top:4px; }
+  .red { display:flex; gap:22px; font-size:14px; }
+  .red div { display:flex; align-items:center; gap:8px; color:var(--apagado); }
+  .punto { width:11px; height:11px; border-radius:50%; background:var(--apagado); }
+  .punto.ok { background:var(--ok); box-shadow:0 0 10px var(--ok); }
+  .punto.malo { background:var(--alerta); box-shadow:0 0 10px var(--alerta); }
+  main { display:grid; grid-template-columns:1fr 1fr; gap:22px; padding:22px 28px; }
+  section { background:var(--panel); border:1px solid var(--borde); border-radius:12px; padding:20px 22px; min-height:64vh; }
+  h2 { margin:0 0 4px; font-size:17px; font-weight:600; }
+  .detalle { color:var(--apagado); font-size:13px; margin-bottom:16px; font-family:ui-monospace,Consolas,monospace; }
+  ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  li { background:#0f1620; border:1px solid var(--borde); border-left:4px solid var(--acento); border-radius:8px; padding:12px 14px; animation:entra .35s ease; }
+  li.nuevo { border-left-color:var(--ok); }
+  .hora { color:var(--apagado); font-size:12px; font-variant-numeric:tabular-nums; }
+  .texto { font-size:20px; margin-top:4px; word-break:break-word; }
+  .prod { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .precio { color:var(--ok); font-variant-numeric:tabular-nums; font-size:18px; }
+  .stock { color:var(--apagado); font-size:13px; }
+  .vacio { color:var(--apagado); font-size:15px; }
+  .pie { padding:0 28px 22px; color:var(--apagado); font-size:12px; }
+  @keyframes entra { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+  @media (max-width:1100px) { main { grid-template-columns:1fr; } section { min-height:auto; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bodega Mercadito P&amp;P<span>Tablero de la nube · lo que llega del teléfono</span></h1>
+  <div class="red">
+    <div><span class="punto" id="pMqtt"></span><span id="eMqtt">MQTT conectando…</span></div>
+    <div><span class="punto" id="pFb"></span><span id="eFb">Firebase consultando…</span></div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>Mensajes del bróker</h2>
+    <div class="detalle" id="detalleMqtt">wss://test.mosquitto.org:8081 · bodega/mercadito/pedidos</div>
+    <ul id="mensajes"><li class="vacio">Esperando mensajes del teléfono…</li></ul>
+  </section>
+
+  <section>
+    <h2>Productos en Firebase</h2>
+    <div class="detalle">sistemabodega-u3 · /catalogo</div>
+    <ul id="productos"><li class="vacio">Consultando la base…</li></ul>
+  </section>
+</main>
+
+<div class="pie">Actualiza cada 3 s · la lista de mensajes se mantiene aunque se caiga la conexión</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var BROKER = "wss://test.mosquitto.org:8081/mqtt";
+  var TOPICO = "bodega/mercadito/pedidos";
+  var CATALOGO = "https://sistemabodega-u3-default-rtdb.firebaseio.com/catalogo.json";
+
+  var pMqtt = document.getElementById("pMqtt");
+  var eMqtt = document.getElementById("eMqtt");
+  var pFb = document.getElementById("pFb");
+  var eFb = document.getElementById("eFb");
+  var listaMensajes = document.getElementById("mensajes");
+  var listaProductos = document.getElementById("productos");
+
+  // ---------- utilidades MQTT sobre WebSocket ----------
+  function largoVariable(n) {
+    var bytes = [];
+    do {
+      var d = n % 128;
+      n = Math.floor(n / 128);
+      bytes.push(d | (n > 0 ? 0x80 : 0));
+    } while (n > 0);
+    return bytes;
+  }
+
+  function textoComoBytes(txt) {
+    return new TextEncoder().encode(txt);
+  }
+
+  function paquete(tipo, cuerpo) {
+    var cabecera = [tipo].concat(largoVariable(cuerpo.length));
+    var salida = new Uint8Array(cabecera.length + cuerpo.length);
+    salida.set(cabecera, 0);
+    salida.set(cuerpo, cabecera.length);
+    return salida;
+  }
+
+  function conectarMqtt() {
+    var ws;
+    try {
+      ws = new WebSocket(BROKER, "mqtt");
+    } catch (e) {
+      marcar(pMqtt, eMqtt, false, "MQTT sin conexión");
+      return;
+    }
+    ws.binaryType = "arraybuffer";
+
+    ws.onopen = function () {
+      marcar(pMqtt, eMqtt, true, "MQTT conectado");
+      var cliente = textoComoBytes("tablero-" + Math.random().toString(16).slice(2, 8));
+      var variable = new Uint8Array([0, 4].concat([77, 81, 84, 84], [4, 0x02, 0, 60], [cliente.length >> 8, cliente.length & 255]));
+      var conexion = new Uint8Array(variable.length + cliente.length);
+      conexion.set(variable, 0);
+      conexion.set(cliente, variable.length);
+      ws.send(paquete(0x10, conexion));
+
+      var topico = textoComoBytes(TOPICO);
+      var sub = new Uint8Array([0, 7, topico.length >> 8, topico.length & 255]);
+      var cuerpoSub = new Uint8Array(sub.length + topico.length + 1);
+      cuerpoSub.set(sub, 0);
+      cuerpoSub.set(topico, sub.length);
+      cuerpoSub[cuerpoSub.length - 1] = 0;
+      ws.send(paquete(0x82, cuerpoSub));
+    };
+
+    ws.onmessage = function (evento) {
+      var datos = new Uint8Array(evento.data);
+      var i = 0;
+      while (i < datos.length) {
+        var tipo = datos[i] >> 4;
+        i += 1;
+        var multiplicador = 1, largo = 0, b;
+        do {
+          b = datos[i]; i += 1;
+          largo += (b & 0x7F) * multiplicador;
+          multiplicador *= 128;
+        } while (b & 0x80);
+        if (tipo !== 3) { i += largo; continue; }
+        var largoTopico = (datos[i] << 8) | datos[i + 1];
+        i += 2;
+        var topico = new TextDecoder().decode(datos.subarray(i, i + largoTopico));
+        i += largoTopico;
+        var carga = new TextDecoder().decode(datos.subarray(i, i + largo - largoTopico - 2));
+        i += largo - largoTopico - 2;
+        if (topico === TOPICO) agregarMensaje(carga);
+      }
+    };
+
+    ws.onclose = function () {
+      marcar(pMqtt, eMqtt, false, "MQTT reconectando…");
+      setTimeout(conectarMqtt, 3000);
+    };
+    ws.onerror = function () { try { ws.close(); } catch (e) {} };
+
+    setInterval(function () {
+      if (ws.readyState === 1) ws.send(new Uint8Array([0xC0, 0x00]));
+    }, 25000);
+  }
+
+  function marcar(punto, etiqueta, bien, texto) {
+    punto.className = "punto " + (bien ? "ok" : "malo");
+    etiqueta.textContent = texto;
+  }
+
+  var yaMostrados = {};
+  function agregarMensaje(texto) {
+    var hora = new Date().toLocaleTimeString("es-CL", { hour12: false });
+    if (yaMostrados[hora + texto]) return;
+    yaMostrados[hora + texto] = true;
+    var vacio = listaMensajes.querySelector(".vacio");
+    if (vacio) vacio.remove();
+    var li = document.createElement("li");
+    li.className = "nuevo";
+    li.innerHTML = '<div class="hora">' + hora + "</div><div class=\"texto\"></div>";
+    li.querySelector(".texto").textContent = texto;
+    listaMensajes.insertBefore(li, listaMensajes.firstChild);
+    while (listaMensajes.children.length > 12) listaMensajes.removeChild(listaMensajes.lastChild);
+  }
+
+  // ---------- Firebase por REST ----------
+  function consultarFirebase() {
+    fetch(CATALOGO, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (datos) {
+        marcar(pFb, eFb, true, "Firebase en línea");
+        var entradas = datos ? Object.keys(datos) : [];
+        listaProductos.textContent = "";
+        if (entradas.length === 0) {
+          var li = document.createElement("li");
+          li.className = "vacio";
+          li.textContent = "La base está vacía.";
+          listaProductos.appendChild(li);
+          return;
+        }
+        entradas.sort(function (a, b) { return (datos[b].enviadoEn || 0) - (datos[a].enviadoEn || 0); });
+        entradas.forEach(function (clave) {
+          var p = datos[clave] || {};
+          var li = document.createElement("li");
+          var fila = document.createElement("div");
+          fila.className = "prod";
+          var nombre = document.createElement("span");
+          nombre.className = "texto";
+          nombre.textContent = p.nombre || "(sin nombre)";
+          var precio = document.createElement("span");
+          precio.className = "precio";
+          precio.textContent = p.precio != null ? "$" + Number(p.precio).toLocaleString("es-CL") : "";
+          fila.appendChild(nombre);
+          fila.appendChild(precio);
+          var pie = document.createElement("div");
+          pie.className = "stock";
+          pie.textContent = (p.categoria || "sin categoría") + " · stock " + (p.stock != null ? p.stock : "?") + " · " + (p.autor || "?");
+          li.appendChild(fila);
+          li.appendChild(pie);
+          listaProductos.appendChild(li);
+        });
+      })
+      .catch(function (e) {
+        marcar(pFb, eFb, false, "Firebase sin respuesta");
+      });
+  }
+
+  conectarMqtt();
+  consultarFirebase();
+  setInterval(consultarFirebase, 3000);
+})();
+</script>
+</body>
+</html>
