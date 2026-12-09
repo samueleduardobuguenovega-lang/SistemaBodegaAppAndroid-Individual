@@ -22,7 +22,9 @@ NOMBRE="SistemaBodegaAppAndroid-U3-v${VERSION}${SUFIJO}"
 DIST="$RAIZ/dist"
 
 echo "==> Compilando APK y corriendo pruebas"
-./gradlew :app:assembleDebug :app:testDebugUnitTest --console=plain | tail -3
+# --no-configuration-cache: la caché de configuración decide si el plugin de
+# Google Services se aplica, y una entrada vieja deja la APK sin Firebase.
+./gradlew :app:assembleDebug :app:testDebugUnitTest --no-configuration-cache --console=plain | tail -3
 
 if [ ! -f app/google-services.json ]; then
   echo "AVISO: falta app/google-services.json — el ZIP saldrá sin Firebase configurado."
